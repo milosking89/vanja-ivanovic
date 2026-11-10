@@ -1,0 +1,48 @@
+@let p = product();
+<article class="card" [class.has-gift]="giftActive()">
+  <div class="media" [class]="'img-' + p.image">
+    @if (p.image === 'short') {
+      <span class="art" aria-hidden="true">⚡</span>
+    }
+    @if (giftActive()) {
+      <span class="ribbon">🎁 Poklon uz termin</span>
+    }
+    @if (p.tag) {
+      <span class="tag">{{ p.tag }}</span>
+    }
+  </div>
+
+  <div class="body">
+    <h3>{{ p.name }}</h3>
+    <p class="desc">{{ p.description }}</p>
+
+    @if (p.bullets?.length) {
+      <ul class="bullets">
+        @for (b of p.bullets; track b) {
+          <li>{{ b }}</li>
+        }
+      </ul>
+    }
+
+    <div class="features">
+      @for (f of p.features; track f) {
+        <span>{{ f }}</span>
+      }
+    </div>
+
+    @if (giftActive() && p.gift; as g) {
+      <div class="gift">
+        <p class="gift-title">🎁 {{ g.title }} @if (g.value) { <em>vrednost {{ g.value }}</em> }</p>
+        <p class="gift-text">{{ g.text }}</p>
+      </div>
+    }
+
+    <div class="footer">
+      <div class="price">
+        {{ p.price }}
+        @if (p.priceNote) { <small>{{ p.priceNote }}</small> }
+      </div>
+      <button type="button" class="btn" (click)="select.emit(p)">{{ p.buttonLabel }} <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</article>

@@ -48,7 +48,7 @@ export class HomeComponent implements OnInit {
     try {
       const app = getApps().length ? getApps()[0] : initializeApp(environment.firebaseConfig);
       const db = getFirestore(app);
-      const snapshot = await getDocs(collection(db, 'posts'));
+      const snapshot = await getDocs(collection(db, 'blog'));
 
       const posts = snapshot.docs
         .map(doc => ({ id: doc.id, ...doc.data() } as BlogPost))

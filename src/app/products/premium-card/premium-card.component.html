@@ -1,0 +1,71 @@
+<article class="premium">
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+
+  <!-- LEVO: šta dobijaš -->
+  <div class="content">
+    <span class="tag">👑 {{ p.tag }}</span>
+    <h2>{{ p.name }}</h2>
+    <p class="period">{{ p.period }}</p>
+    <p class="lead">{{ p.lead }}</p>
+
+    <ul class="benefits">
+      @for (b of p.benefits; track b.title) {
+        <li>
+          <span class="star" aria-hidden="true">✦</span>
+          <div>
+            <h3>{{ b.title }}</h3>
+            <p>{{ b.text }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+
+    <div class="gifts">
+      <p class="gifts-head">🎁 {{ p.giftsHeading }}</p>
+      @for (g of p.gifts; track g.title) {
+        <div class="gift">
+          <div>
+            <strong>{{ g.title }}</strong>
+            @if (g.text) { <span>{{ g.text }}</span> }
+          </div>
+          @if (g.value) { <em>vrednost {{ g.value }}</em> }
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- DESNO: cena -->
+  <aside class="pricing">
+    @if (activeTier()) {
+      <span class="early">⏳ Rana prijava</span>
+    }
+    <div class="price-row">
+      <span class="price">{{ fmt(price()) }}</span>
+      @if (saving() > 0) {
+        <span class="old">{{ fmt(p.fullPrice) }}</span>
+      }
+    </div>
+    @if (saving() > 0) {
+      <span class="save">Ušteda {{ fmt(saving()) }}</span>
+    }
+    <p class="full-note">{{ p.fullPriceNote }} · {{ p.paymentNote }}</p>
+
+    @if (deadlineText()) {
+      <p class="deadline">{{ deadlineText() }}</p>
+    }
+
+    <ol class="steps">
+      @for (s of steps(); track s.label) {
+        <li [class]="s.state">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="when">{{ s.label }}</span>
+          <span class="amount">{{ fmt(s.price) }}</span>
+        </li>
+      }
+    </ol>
+
+    <button type="button" class="cta" (click)="join.emit(fmt(price()))">{{ p.buttonLabel }} <span aria-hidden="true">→</span></button>
+    <p class="secure">Nakon prijave javljam se sa detaljima uplate i prvim terminom.</p>
+  </aside>
+</article>

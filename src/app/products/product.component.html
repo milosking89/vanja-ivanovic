@@ -24,87 +24,35 @@
     </div>
   </div>
 
-  <!-- Proizvodi -->
+  <!-- Premium članstvo (podešavanja: products.config.ts → PREMIUM) -->
+  @if (premium.show) {
+    <app-premium-card (join)="openPremium($event)" />
+  }
+
+  <!-- Ostali proizvodi (products.config.ts → PRODUCTS) -->
   <div class="products-grid">
-    <!-- Sveće sa kristalima -->
-    <div class="product-card">
-      <div class="product-image">
-        <div class="image-placeholder candle-image">
-        </div>
-      </div>
-      <div class="product-info">
-        <h3>Sveća sa kristalima po natalnoj karti</h3>
-        <p class="product-description">
-        Personalizovana sveća sa kristalima koji se biraju na osnovu tvoje natalne karte
-        i služi za manifestovanje određene oblasti života
-        </p>
-        <div class="product-features">
-          <span class="feature">🌙 Prirodni vosak</span>
-          <span class="feature">💎 Kristali birani po tvojoj natalnoj</span>
-          <span class="feature">⏰ Gorenje 30h</span>
-          <span class="feature">🌟 Upustvo za korišćenje</span>
-        </div>
-        <div class="product-price">5.000 din</div>
-        <button (click)="openProductModal()" class="add-to-cart-btn">
-          Poruči svecu 📋
-        </button>
-      </div>
-    </div>
-
-    <!-- Mesečni horoskop -->
-    <div class="product-card">
-      <div class="product-image">
-        <div class="image-placeholder horoscope-image">
-
-        </div>
-      </div>
-      <div class="product-info">
-        <h3>Astrološka Konsultacija</h3>
-
-       
-         <ul class="product-description">
-            <li> Izrada natalne karte </li>
-            <li> Godišnji horoskop </li>
-            <li> Uporedni horoskop </li>
-         </ul>
-        <div class="product-features">
-          <span class="feature">📅 Trajanje konsultacije 1h</span>
-          <span class="feature">📊 Online</span>
-        </div>
-        <div class="product-price">12.000 din</div>
-        <button (click)="openHoroscopeModal()" class="add-to-cart-btn">
-          Zakaži termin 📋
-        </button>
-      </div>
-    </div>
+    @for (offer of offers; track offer.id) {
+      <app-product-card [product]="offer" (select)="openOffer($event)" />
+    }
   </div>
 </div>
 
-<div class="m-overlay" *ngIf="showHoroscopeModal" (click)="closeHoroscopeModal()">
+<div class="m-overlay" *ngIf="showHoroscopeModal && selected as sel" (click)="closeHoroscopeModal()">
   <div class="m-card" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
     <button type="button" class="m-close" (click)="closeHoroscopeModal()" aria-label="Zatvori">✕</button>
 
     <!-- Zaglavlje -->
     <header class="m-head">
       <div class="m-title-row">
-        <div class="m-medallion">{{ isHoroscopeProduct ? '🔮' : '🕯️' }}</div>
+        <div class="m-medallion">{{ sel.modal.icon }}</div>
         <div class="m-titles">
-          <p class="m-eyebrow">{{ isHoroscopeProduct ? 'Zakazivanje termina' : 'Personalizovana porudžbina' }}</p>
-          <h2>{{ isHoroscopeProduct ? 'Astrološka konsultacija' : 'Sveća sa kristalima' }}</h2>
+          <p class="m-eyebrow">{{ sel.modal.eyebrow }}</p>
+          <h2>{{ sel.modal.title }}</h2>
         </div>
       </div>
-      <p class="m-sub">
-        {{ isHoroscopeProduct
-          ? 'Unesite podatke o rođenju – na osnovu njih pripremam vašu natalnu kartu.'
-          : 'Unesite podatke o rođenju – po njima biram kristale baš za vas.' }}
-      </p>
+      <p class="m-sub">{{ sel.modal.subtitle }}</p>
       <div class="m-chips">
-        <ng-container *ngIf="isHoroscopeProduct">
-          <span>⏱ 60 min</span><span>💻 Online</span><span>💛 12.000 din</span>
-        </ng-container>
-        <ng-container *ngIf="!isHoroscopeProduct">
-          <span>🌙 Prirodni vosak</span><span>💎 Kristali po karti</span><span>💛 5.000 din</span>
-        </ng-container>
+        <span *ngFor="let c of sel.modal.chips">{{ c }}</span>
       </div>
     </header>
 
@@ -161,13 +109,10 @@
 
       <!-- Korak 3 -->
       <fieldset class="m-section">
-        <legend><span class="m-step">3</span> {{ isHoroscopeProduct ? 'Termin i napomena' : 'Vaša namera' }}</legend>
+        <legend><span class="m-step">3</span> {{ sel.modal.step3Title }}</legend>
         <label class="m-field">
-          <span class="m-label">{{ isHoroscopeProduct ? 'Telefon i predlog termina' : 'Šta želite da manifestujete?' }}</span>
-          <textarea *ngIf="isHoroscopeProduct" [(ngModel)]="contactForm.message" name="message1" rows="2"
-            placeholder="Npr. 064 123 4567 – odgovara mi radnim danima posle 17h"></textarea>
-          <textarea *ngIf="!isHoroscopeProduct" [(ngModel)]="contactForm.message" name="message2" rows="2"
-            placeholder="Ljubav, posao, zdravlje, novi početak..."></textarea>
+          <span class="m-label">{{ sel.modal.step3Label }}</span>
+          <textarea [(ngModel)]="contactForm.message" name="message" rows="2" [placeholder]="sel.modal.step3Placeholder"></textarea>
         </label>
       </fieldset>
 
@@ -178,7 +123,7 @@
           <small>{{ requiredFilled() === 4 ? '✨ Sve je spremno!' : 'Obavezna polja: ' + requiredFilled() + '/4' }}</small>
         </div>
         <button type="submit" class="m-submit" [disabled]="!isFormValid()">
-          {{ isHoroscopeProduct ? '✨ Zakaži termin' : '🛒 Dodaj u korpu' }}
+          {{ sel.modal.submitLabel }}
         </button>
       </div>
     </form>

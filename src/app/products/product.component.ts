@@ -2,6 +2,9 @@ import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import emailjs, { EmailJSResponseStatus, send } from 'emailjs-com';
+import { PREMIUM, PRODUCTS, Product as OfferProduct, ProductModal } from './products.config';
+import { PremiumCardComponent } from './premium-card/premium-card.component';
+import { ProductCardComponent } from './product-card/product-card.component';
 
 interface Product {
   id: number;
@@ -25,7 +28,7 @@ interface ContactForm {
 @Component({
   selector: 'app-products',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PremiumCardComponent, ProductCardComponent],
   templateUrl: './product.component.html',
   styleUrls: ['./product.component.css']
 })
@@ -33,6 +36,13 @@ export class ProductsComponent {
   cartItems: Product[] = [];
   showHoroscopeModal: boolean = false;
   isHoroscopeProduct: boolean = false; //da li je u pitanju sveca kao proizvod ili horposkop
+
+  /** Ponude iz products.config.ts */
+  readonly premium = PREMIUM;
+  readonly offers = PRODUCTS.filter(p => p.show);
+
+  /** Šta je otvoreno u modalu (tekstovi forme, akcija, naziv za email) */
+  selected: { modal: ProductModal; action: 'email' | 'cart'; emailLabel: string } | null = null;
 
   products: Product[] = [
     {
@@ -134,8 +144,22 @@ export class ProductsComponent {
   }
 
   openProductModal() {
+    this.openOffer(PRODUCTS.find(p => p.action === 'cart')!);
+  }
+
+  /** Otvara formu za proizvod iz configa */
+  openOffer(product: OfferProduct) {
+    this.selected = { modal: product.modal, action: product.action, emailLabel: product.emailLabel };
+    this.isHoroscopeProduct = product.action === 'email';
     this.showHoroscopeModal = true;
-    this.isHoroscopeProduct = false;
+    this.clearForm();
+  }
+
+  /** Otvara formu za Premium članstvo */
+  openPremium(price: string) {
+    this.selected = { modal: PREMIUM.modal, action: 'email', emailLabel: `${PREMIUM.emailLabel} (${price})` };
+    this.isHoroscopeProduct = true;
+    this.showHoroscopeModal = true;
     this.clearForm();
   }
 
@@ -166,13 +190,14 @@ export class ProductsComponent {
     if (this.isFormValid()) {
       // Dodajte horoskop u korpu
 
-      if (this.isHoroscopeProduct) {
-        this.contactForm.productType = 'Pesonalizovani mesecni horoskop';
-         this.sendEmail(this.contactForm); // Personalizovani horoskop    
+      const sel = this.selected;
+      if (sel && sel.action === 'email') {
+        this.contactForm.productType = sel.emailLabel;
+        this.sendEmail({ ...this.contactForm }); // konsultacije i članstvo – šalje se odmah
       }
       else {
-        this.contactForm.productType = 'Personalizovane svece';
-        this.addToCart(this.products[0]); // Personalizovane svece    
+        this.contactForm.productType = sel?.emailLabel ?? 'Personalizovane svece';
+        this.addToCart(this.products[0]); // Personalizovane svece → korpa
       }
 
       // Zatvori modal

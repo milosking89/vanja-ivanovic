@@ -12,12 +12,8 @@
   <!-- SLIKA + LINK -->
   <section class="hero">
     <a class="photo-frame" routerLink="/about" [attr.aria-label]="config.hero.imageAlt + ' – O autoru'">
-      <div class="halo" aria-hidden="true"></div>
       <div class="hero-photo" role="img" [attr.aria-label]="config.hero.imageAlt"></div>
       <span class="photo-hint" aria-hidden="true">O autoru →</span>
-      <span class="spark s1" aria-hidden="true">✦</span>
-      <span class="spark s2" aria-hidden="true">✧</span>
-      <span class="spark s3" aria-hidden="true">✦</span>
     </a>
 
     <p class="eyebrow">{{ config.hero.eyebrow }}</p>
