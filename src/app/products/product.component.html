@@ -25,16 +25,17 @@
   </div>
 
   <!-- Premium članstvo (podešavanja: products.config.ts → PREMIUM) -->
-  @if (premium.show) {
-    <app-premium-card (join)="openPremium($event)" />
-  }
-
   <!-- Ostali proizvodi (products.config.ts → PRODUCTS) -->
   <div class="products-grid">
     @for (offer of offers; track offer.id) {
       <app-product-card [product]="offer" (select)="openOffer($event)" />
     }
   </div>
+
+  <!-- Premium članstvo (podešavanja: products.config.ts → PREMIUM) -->
+  @if (premium.show) {
+    <app-premium-card (join)="openPremium($event)" />
+  }
 </div>
 
 <div class="m-overlay" *ngIf="showHoroscopeModal && selected as sel" (click)="closeHoroscopeModal()">

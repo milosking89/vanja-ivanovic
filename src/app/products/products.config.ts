@@ -156,14 +156,14 @@ export const PRODUCTS: Product[] = [
   {
     // KRATKA KONSULTACIJA – isključena dok ne upišeš cenu i trajanje (show: true)
     id: 'kratka-konsultacija',
-    show: false,
+    show: true,
     name: 'Kratka konsultacija',
     tag: 'Novo',
     description: 'Brz odgovor na jedno konkretno pitanje – ljubav, posao ili važna odluka.',
     features: ['⏱ Trajanje 20 minuta', '💻 Online', '❓ Jedno pitanje'],
     price: '30 €',
     image: 'short',
-    buttonLabel: 'Zakaži kratku konsultaciju',
+    buttonLabel: 'Zakaži termin',
     action: 'email',
     emailLabel: 'Kratka konsultacija',
     modal: {
@@ -185,7 +185,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Personalizovana sveća sa kristalima koji se biraju na osnovu tvoje natalne karte i služi za manifestovanje određene oblasti života.',
     features: ['🌙 Prirodni vosak', '💎 Kristali po tvojoj natalnoj', '⏰ Gorenje 30h', '🌟 Uputstvo za korišćenje'],
-    price: '5.000 din',
+    price: '50 €',
     image: 'candle',
     buttonLabel: 'Poruči sveću',
     action: 'cart',
