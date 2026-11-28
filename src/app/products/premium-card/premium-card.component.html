@@ -37,9 +37,14 @@
 
   <!-- DESNO: cena -->
   <aside class="pricing">
-    @if (activeTier()) {
-      <span class="early">⏳ Rana prijava</span>
-    }
+    <div class="badges">
+      @if (activeTier()) {
+        <span class="early">⏳ Rana prijava</span>
+      }
+      @if (p.spotsLeft > 0) {
+        <span class="early spots">🔥 {{ spotsText() }}</span>
+      }
+    </div>
     <div class="price-row">
       <span class="price">{{ fmt(price()) }}</span>
       @if (saving() > 0) {

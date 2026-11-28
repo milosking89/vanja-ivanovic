@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Product, isGiftActive } from '../products.config';
+import { Product, formatDate, isGiftActive } from '../products.config';
 
 /** Kartica jednog proizvoda (podaci iz products.config.ts) */
 @Component({
@@ -13,4 +13,8 @@ export class ProductCardComponent {
   readonly select = output<Product>();
 
   readonly giftActive = computed(() => isGiftActive(this.product().gift));
+  readonly untilText = computed(() => {
+    const d = this.product().availableUntil;
+    return d ? formatDate(d) : '';
+  });
 }

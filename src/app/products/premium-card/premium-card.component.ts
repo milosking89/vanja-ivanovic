@@ -1,5 +1,6 @@
 import { Component, computed, output } from '@angular/core';
 import { PREMIUM, daysLeft, formatDayMonth, todayIso } from '../products.config';
+
 /** Istaknuta kartica „Premium Astro članstvo” – cena se menja sama po datumu (PREMIUM.tiers). */
 @Component({
   selector: 'app-premium-card',
@@ -41,6 +42,13 @@ export class PremiumCardComponent {
     const d = this.daysLeft();
     const when = d <= 1 ? 'samo još danas' : `još ${d} dana`;
     return `Ova cena važi ${when} – do ${formatDayMonth(t.until)}`;
+  });
+
+  /** „Dostupno još 2 mesta” / „još 1 mesto” / „još 5 mesta” */
+  readonly spotsText = computed(() => {
+    const n = this.p.spotsLeft;
+    const word = n % 10 === 1 && n % 100 !== 11 ? 'mesto' : 'mesta';
+    return `Dostupno još ${n} ${word}`;
   });
 
   fmt(n: number): string {

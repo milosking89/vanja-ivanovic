@@ -6,6 +6,8 @@
     }
     @if (giftActive()) {
       <span class="ribbon">🎁 Poklon uz termin</span>
+    } @else if (p.ribbon) {
+      <span class="ribbon">{{ p.ribbon }}</span>
     }
     @if (p.tag) {
       <span class="tag">{{ p.tag }}</span>
@@ -15,6 +17,10 @@
   <div class="body">
     <h3>{{ p.name }}</h3>
     <p class="desc">{{ p.description }}</p>
+
+    @if (p.availableUntil) {
+      <p class="avail">⏳ Dostupno do {{ untilText() }}</p>
+    }
 
     @if (p.bullets?.length) {
       <ul class="bullets">

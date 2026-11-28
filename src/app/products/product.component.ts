@@ -2,7 +2,7 @@ import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import emailjs, { EmailJSResponseStatus, send } from 'emailjs-com';
-import { PREMIUM, PRODUCTS, Product as OfferProduct, ProductModal } from './products.config';
+import { PREMIUM, PRODUCTS, Product as OfferProduct, ProductModal, isAvailable } from './products.config';
 import { PremiumCardComponent } from './premium-card/premium-card.component';
 import { ProductCardComponent } from './product-card/product-card.component';
 
@@ -39,7 +39,7 @@ export class ProductsComponent {
 
   /** Ponude iz products.config.ts */
   readonly premium = PREMIUM;
-  readonly offers = PRODUCTS.filter(p => p.show);
+  readonly offers = PRODUCTS.filter(p => isAvailable(p));
 
   /** Šta je otvoreno u modalu (tekstovi forme, akcija, naziv za email) */
   selected: { modal: ProductModal; action: 'email' | 'cart'; emailLabel: string } | null = null;

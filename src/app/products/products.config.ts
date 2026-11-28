@@ -32,8 +32,12 @@ export interface Product {
   id: string;
   show: boolean;
   name: string;
-  /** Kratka oznaka iznad naslova, npr. „Novo” */
+  /** Kratka oznaka u gornjem desnom uglu slike, npr. „Novo” */
   tag?: string;
+  /** Zlatna traka u gornjem levom uglu slike, npr. „✨ Limited edition” (kad nema aktivnog poklona) */
+  ribbon?: string;
+  /** Proizvod je dostupan zaključno sa ovim datumom ('GGGG-MM-DD'); posle toga se sam sakriva */
+  availableUntil?: string;
   description: string;
   bullets?: string[];
   features: string[];
@@ -60,6 +64,8 @@ export interface PriceTier {
 
 export const PREMIUM = {
   show: true,
+  /** Broj preostalih mesta – prikazuje se „Dostupno još X mesta” (0 = ne prikazuje se) */
+  spotsLeft: 2,
   tag: 'Godišnje članstvo',
   name: 'Premium Astro članstvo',
   period: 'Od decembra 2026. do decembra 2027.',
@@ -70,7 +76,7 @@ export const PREMIUM = {
   /** Rane cene – redom, od najranije */
   tiers: [
     { until: '2026-11-15', price: 600 },
-    { until: '2026-11-25', price: 700 },
+    { until: '2026-12-15', price: 700 },
   ] as PriceTier[],
   paymentNote: 'Plaćanje je jednokratno za ceo program.',
   benefits: [
@@ -154,27 +160,27 @@ export const PRODUCTS: Product[] = [
     },
   },
   {
-    // KRATKA KONSULTACIJA – isključena dok ne upišeš cenu i trajanje (show: true)
     id: 'kratka-konsultacija',
     show: true,
     name: 'Kratka konsultacija',
     tag: 'Novo',
-    description: 'Brz odgovor na jedno konkretno pitanje – ljubav, posao ili važna odluka.',
-    features: ['⏱ Trajanje 20 minuta', '💻 Online', '❓ Jedno pitanje'],
-    price: '30 €',
+    availableUntil: '2027-01-01',
+    description: 'Odgovor na 3 konkretna pitanja – ljubav, posao ili važna odluka.',
+    features: ['⏱ Trajanje 30 minuta', '💻 Online', '❓ 3 konkretna pitanja'],
+    price: '40 €',
     image: 'short',
-    buttonLabel: 'Zakaži termin',
+    buttonLabel: 'Zakaži kratku konsultaciju',
     action: 'email',
-    emailLabel: 'Kratka konsultacija',
+    emailLabel: 'Kratka konsultacija (30 min)',
     modal: {
       icon: '⚡',
       eyebrow: 'Zakazivanje termina',
       title: 'Kratka konsultacija',
-      subtitle: 'Unesite podatke o rođenju i pitanje koje vas zanima.',
-      chips: ['⏱ 20 min', '💻 Online', '💛 30 €'],
-      step3Title: 'Vaše pitanje',
-      step3Label: 'Pitanje i telefon',
-      step3Placeholder: 'Npr. Da li je sada dobar trenutak za promenu posla? 064 123 4567',
+      subtitle: 'Unesite podatke o rođenju i 3 pitanja koja vas zanimaju.',
+      chips: ['⏱ 30 min', '💻 Online', '💛 40 €'],
+      step3Title: 'Vaša pitanja',
+      step3Label: 'Tri pitanja i telefon',
+      step3Placeholder: 'Npr. 1) posao 2) odnos 3) selidba – 064 123 4567',
       submitLabel: '⚡ Zakaži',
     },
   },
@@ -182,6 +188,8 @@ export const PRODUCTS: Product[] = [
     id: 'sveca',
     show: true,
     name: 'Sveća sa kristalima po natalnoj karti',
+    ribbon: '✨ Limited edition',
+    availableUntil: '2027-01-01',
     description:
       'Personalizovana sveća sa kristalima koji se biraju na osnovu tvoje natalne karte i služi za manifestovanje određene oblasti života.',
     features: ['🌙 Prirodni vosak', '💎 Kristali po tvojoj natalnoj', '⏰ Gorenje 30h', '🌟 Uputstvo za korišćenje'],
@@ -228,4 +236,15 @@ export function daysLeft(until: string, today = todayIso()): number {
 
 export function isGiftActive(g: Gift | undefined, today = todayIso()): boolean {
   return !!g && (!g.until || today <= g.until);
+}
+
+/** '2027-01-01' → '01.01.2027.' */
+export function formatDate(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return `${d}.${m}.${y}.`;
+}
+
+/** Da li je proizvod još u ponudi (show + availableUntil) */
+export function isAvailable(p: Product, today = todayIso()): boolean {
+  return p.show && (!p.availableUntil || today <= p.availableUntil);
 }

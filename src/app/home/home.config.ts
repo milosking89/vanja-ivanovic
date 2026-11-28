@@ -11,17 +11,15 @@ export const HOME_CONFIG = {
     eyebrow: 'Astrology lovers',
     title: 'Vanja Ivanović',
     subtitle: '✦ Astrolog ✦',
-    imageAlt: 'Vanja Ivanović',
-    // Slika: src/app/home/assets/images/vanja.jpg
-    // (za drugu sliku zameni fajl ili putanju u home.component.css → .hero-photo)
+    imageAlt: 'Vanja Ivanović – astrolog',
   },
 
-  /** Dugme ispod slike */
+  /** Dugme ispod imena – prijava za newsletter */
   link: {
     show: true,
-    label: 'Pogledaj moj YouTube kanal',
-    url: 'https://www.youtube.com',
-    icon: '▶',
+    label: 'Prijavi se za newsletter',
+    url: 'https://astrologylovers.subscribepage.io',
+    icon: '✉',
   },
 
   /** Poslednji tekst sa bloga */
@@ -35,7 +33,7 @@ export const HOME_CONFIG = {
   /** Baner „Želiš da zaviriš u svoju natalnu kartu?” koji iskoči na početnoj */
   consultPopup: {
     show: true,
-    delaySeconds: 8,
+    delaySeconds: 10,
     /** true = kad ga posetilac zatvori, ne prikazuje se ponovo do kraja posete */
     rememberDismiss: true,
   },

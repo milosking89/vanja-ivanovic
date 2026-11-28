@@ -24,63 +24,7 @@
 /* ---------- HERO (smireno, elegantno) ---------- */
 .hero {
   text-align: center;
-  padding: 1.5rem 0 3rem;
-}
-
-.photo-frame {
-  position: relative;
-  display: block;
-  width: min(320px, 76vw);
-  margin: 0 auto 2rem;
-  border-radius: 22px;
-  text-decoration: none;
-  cursor: pointer;
-  animation: rise 0.8s ease both;
-}
-
-/* Fotografija: čist okvir, blago zaobljeni uglovi, meka senka */
-.hero-photo {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  border-radius: 22px;
-  background-image: url('assets/images/vanja.jpeg');
-  background-size: cover;
-  background-position: center 18%;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-.photo-frame:hover .hero-photo {
-  transform: translateY(-3px);
-  box-shadow: 0 30px 65px rgba(0, 0, 0, 0.55);
-}
-
-/* Diskretan natpis pri prelasku mišem */
-.photo-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 18px;
-  transform: translate(-50%, 6px);
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  color: #fff;
-  background: rgba(13, 20, 33, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(6px);
-  opacity: 0;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  pointer-events: none;
-}
-.photo-frame:hover .photo-hint,
-.photo-frame:focus-visible .photo-hint {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-.photo-frame:focus-visible {
-  outline: 2px solid rgba(255, 215, 0, 0.7);
-  outline-offset: 5px;
+  padding: 2.5rem 0 3rem;
 }
 
 .eyebrow {
@@ -309,7 +253,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo-frame, .latest, .skeleton .sk { animation: none; }
+  .latest, .skeleton .sk { animation: none; }
 }
 
 /* ---------- MOBILNI ---------- */

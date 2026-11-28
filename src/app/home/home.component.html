@@ -11,11 +11,6 @@
 <div class="home">
   <!-- SLIKA + LINK -->
   <section class="hero">
-    <a class="photo-frame" routerLink="/about" [attr.aria-label]="config.hero.imageAlt + ' – O autoru'">
-      <div class="hero-photo" role="img" [attr.aria-label]="config.hero.imageAlt"></div>
-      <span class="photo-hint" aria-hidden="true">O autoru →</span>
-    </a>
-
     <p class="eyebrow">{{ config.hero.eyebrow }}</p>
     <h1 class="hero-title">{{ config.hero.title }}</h1>
     <p class="hero-sub">{{ config.hero.subtitle }}</p>
@@ -65,6 +60,9 @@
       }
     </section>
   }
+  <br><br>
+
+  <app-consult-banner />
 
   <!-- KOCKICE (uključuju se u config/home.config.ts → showDice) -->
   @if (config.showDice) {
