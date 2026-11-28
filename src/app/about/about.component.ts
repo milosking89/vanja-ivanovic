@@ -3,7 +3,6 @@ import { ConsultBannerComponent } from '../consult-banner/consult-banner.compone
 
 @Component({
   selector: 'app-about',
-  imports: [ConsultBannerComponent],
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.css']
 })
