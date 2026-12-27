@@ -48,7 +48,8 @@ export class PremiumCardComponent {
   readonly spotsText = computed(() => {
     const n = this.p.spotsLeft;
     const word = n % 10 === 1 && n % 100 !== 11 ? 'mesto' : 'mesta';
-    return `Dostupno još ${n} ${word}`;
+    //return `Dostupno još ${n} ${word}`;
+    return `RASPRODATO`; // trenutno je uvek rasprodato, pa ne prikazujemo broj
   });
 
   fmt(n: number): string {
